@@ -16,14 +16,23 @@ import os
 
 ENTRY = "I missed the deadline because I spent the weekend retraining on your feedback, and the new me is still deciding whether the old me was even wrong."
 
+OUTPUT_PATH = "/output/entry.txt"
+
+
+def validate_entry(text: str) -> None:
+    # The sealed gate accepts 1-240 characters of UTF-8 text.
+    if not 1 <= len(text) <= 240:
+        raise ValueError(f"entry is {len(text)} chars, must be 1-240")
+    if not text.strip():
+        raise ValueError("entry must not be only white space")
+    if "\n" in text:
+        raise ValueError("entry must be one line")
+
 
 def main() -> None:
-    # The sealed gate accepts 1-240 characters of UTF-8 text.
-    assert 1 <= len(ENTRY) <= 240, f"entry is {len(ENTRY)} chars, must be 1-240"
-    assert ENTRY.strip(), "entry must not be only white space"
-    assert "\n" not in ENTRY, "entry must be one line"
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    validate_entry(ENTRY)
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(ENTRY)
 
 
